@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Abre o WhatsApp Web/APP com a mensagem pré-preenchida para número específico
       // Número destino: +55 11 97799-7180 (formato internacional sem símbolos)
-      window.open('https://wa.me/5511977997180?text=' + encodeURIComponent(waMessage), '_blank');
+      window.open('https://wa.me/5511939270990?text=' + encodeURIComponent(waMessage), '_blank');
 
       // Exibe estado de sucesso localmente
       leadForm.classList.add('hidden');

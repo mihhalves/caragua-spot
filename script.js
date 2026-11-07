@@ -121,49 +121,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ==========================================================================
-     3. SIMULADOR FINANCEIRO INTERATIVO
-     ========================================================================== */
-  const unitsSlider = document.getElementById('units-slider');
-  const unitsDisplay = document.getElementById('units-display');
-  
-  // Elementos de Valor
-  const valMensal = document.getElementById('val-mensal');
-  const valAnual = document.getElementById('val-anual');
-  const valInvest = document.getElementById('val-invest');
-  const valEntrega = document.getElementById('val-entrega');
-  const valPatrimonio = document.getElementById('val-patrimonio');
-
-  // Valores Base para 1 SPOT
-  const BASE_VAL_MENSAL = 3768;
-  const BASE_VAL_ANUAL = 45217;
-  const BASE_VAL_INVEST = 239000;
-  const BASE_VAL_ENTREGA = 439790;
-  const BASE_VAL_PATRIMONIO = 575441;
-
-  // Função auxiliar de formatação de número (ex: 239000 -> "239.000")
-  function formatBRL(value) {
-    return value.toLocaleString('pt-BR');
-  }
-
-  // Atualiza os valores do simulador com base no valor do slider
-  function updateSimulation() {
-    const units = parseInt(unitsSlider.value);
-    
-    // Atualiza display de quantidade
-    unitsDisplay.textContent = units === 1 ? "1 SPOT" : `${units} SPOTs`;
-
-    // Atualiza os valores multiplicados
-    valMensal.textContent = formatBRL(BASE_VAL_MENSAL * units);
-    valAnual.textContent = formatBRL(BASE_VAL_ANUAL * units);
-    valInvest.textContent = formatBRL(BASE_VAL_INVEST * units);
-    valEntrega.textContent = formatBRL(BASE_VAL_ENTREGA * units);
-    valPatrimonio.textContent = formatBRL(BASE_VAL_PATRIMONIO * units);
-  }
-
-  unitsSlider.addEventListener('input', updateSimulation);
-
-
-  /* ==========================================================================
      4. FORMULÁRIO DE CAPTAÇÃO E VALIDAÇÕES
      ========================================================================== */
   const leadForm = document.getElementById('lead-form');
@@ -253,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isFormValid) {
       // Monta valores para a mensagem
       const brokerVal = isBrokerRadio ? isBrokerRadio.value : '';
-      const waMessage = `Oi vim do CARAGUA SPOT\nNome: ${nameVal}\nEmail: ${emailVal}\nTelefone: ${phoneVal}\nCorretor: ${brokerVal}`;
+      const waMessage = `Oi, vim pelo site Caraguá Martim de Sá\nNome: ${nameVal}\nEmail: ${emailVal}\nTelefone: ${phoneVal}\nCorretor: ${brokerVal}`;
 
       // Abre o WhatsApp Web/APP com a mensagem pré-preenchida para número específico
       // Número destino: +55 11 97799-7180 (formato internacional sem símbolos)
